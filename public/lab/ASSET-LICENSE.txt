@@ -1,0 +1,8 @@
+F90 Finishing Lab athlete asset
+
+Base model: ArjunD717/Web-Based-Football-Game, assets/characters/player-01.glb
+Source: https://github.com/ArjunD717/Web-Based-Football-Game/tree/main/assets
+Asset license: CC0 1.0 (explicitly identified in assets/README.md).
+Original body base: MakeHuman/MPFB anatomical mesh, repackaged by Innerscene (CC0).
+The imported athlete is fictional; F90 overrides the kit colors/maps and adds original goalkeeper gloves at runtime. The source animations were procedurally baked; they are not motion capture. No official team assets or trademarks are bundled.
+CC0 legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
