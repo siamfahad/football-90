@@ -16,7 +16,7 @@ Production: `npm run build` creates a self-contained static `dist/` directory. D
 - 50 national sides and 20 fictional club-inspired sides; four formations, difficulty and match duration selection.
 - Quick match, three-round championship, beginner practice match, settings and local competitive multiplayer.
 - Mobile multitouch joystick/buttons, keyboard controls, scoreboard, radar, pause, match result and last-result storage.
-- Adaptive pixel resolution and PWA installation/offline cache. iOS may require manually rotating the phone. Load once over HTTPS before going offline.
+- Adaptive pixel resolution, projected Canvas compatibility renderer (if WebGL2 is unavailable), and PWA installation/offline cache. iOS may require manually rotating the phone. Load once over HTTPS before going offline.
 
 ## Controls
 WASD or arrows to move, J to pass, K to shoot, L to switch, Shift to sprint. On touch, use the left joystick and right action buttons. Pass/shoot buttons attempt a tackle when an opponent owns the ball and you are close.

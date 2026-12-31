@@ -1,8 +1,9 @@
 import {Match,teams,formations} from './engine.js';
 import {View} from './render.js';
+import {Fallback} from './fallback.js';
 const $=s=>document.querySelector(s),menu=$('#menu'),panel=$('#panel'),hud=$('#hud'),intro=$('#intro'),message=$('#message');
 const input={x:0,z:0,sprint:false},remote={x:0,z:0,sprint:false};const keys=new Set(),settings=JSON.parse(localStorage.getItem('f90-settings')||'{}');let view,match=new Match(),mode='menu',paused=false,config={home:0,away:1,formation:'4-3-3',difficulty:1,duration:240},tournament=null,peer=null,channel=null,role=null,remoteMatch=null,sendTimer=0,lastEvent='',endShown=false,joy=null,sound=null,quality=settings.quality||'auto';
-try{view=new View($('#scene'));view.setQuality(quality)}catch(e){$('#error').classList.remove('hidden');$('#error').textContent='Football 90 requires WebGL 2. Try an updated Safari or Chrome. '+e.message;throw e}
+try{view=new View($('#scene'));view.setQuality(quality)}catch(e){console.warn('WebGL unavailable; using compatibility graphics',e.message);view=new Fallback($('#scene'))}
 function beep(){if(settings.audio===false)return;try{sound??=new (window.AudioContext||window.webkitAudioContext)();sound.resume();let o=sound.createOscillator(),g=sound.createGain();o.type='sine';o.frequency.value=950;g.gain.setValueAtTime(.04,sound.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.currentTime+.15);o.connect(g).connect(sound.destination);o.start();o.stop(sound.currentTime+.16)}catch{}}
 const show=(el,on)=>el.classList.toggle('hidden',!on);const options=(list,val)=>list.map(([v,n])=>'<option value="'+v+'"'+(String(v)===String(val)?' selected':'')+'>'+n+'</option>').join('');
 function field(label,id,list,val){return '<label class="field">'+label+'<select id="'+id+'">'+options(list,val)+'</select></label>'}
