@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Match,teams} from './engine.js';
+test('22 players, all formations, unique ids',()=>{for(let formation of ['4-3-3','4-4-2','3-5-2','5-3-2']){let m=new Match({formation});assert.equal(m.players.length,22);assert.equal(new Set(m.players.map(p=>p.id)).size,22)}});
+test('movement and shots',()=>{let m=new Match();m.pause=0;let x=m.players[9].x;m.tick(.1,[{x:1,z:0,sprint:true},null]);assert.ok(m.players[9].x>x);m.ball.owner=9;m.action(0,'shoot');assert.equal(m.ball.owner,null);assert.ok(m.ball.vx>0)});
+test('goal and match end',()=>{let m=new Match({duration:5});m.pause=0;m.ball={x:52.6,z:0,y:.22,vx:1,vz:0,vy:0,owner:null,cooldown:1};m.tick(.01);assert.equal(m.score[0],1);m.pause=0;m.elapsed=5;m.tick(.01);assert.equal(m.ended,true)});
+test('simulation finite, teams',()=>{let m=new Match({duration:100});for(let i=0;i<3000;i++)m.tick(1/60,[{},null]);assert.ok(m.players.every(p=>Number.isFinite(p.x)&&Math.abs(p.x)<53));assert.ok(teams.length>=65)});
